@@ -1,0 +1,29 @@
+[Unit]
+Description=SSC Chat Agent — FastAPI Backend
+Documentation=https://github.com/ssc-chat-agent
+After=network-online.target ollama.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/nishant/ssc_chat_agent/backend
+# Run port detection first, then start uvicorn
+ExecStartPre=/home/nishant/miniconda3/bin/python3 /home/nishant/ssc_chat_agent/scripts/find_ports.py
+ExecStart=/bin/bash -c 'source /home/nishant/ssc_chat_agent/scripts/.ports && \
+    exec /home/nishant/ssc_chat_agent/.venv/bin/python -m uvicorn main:app \
+    --host 0.0.0.0 \
+    --port ${BACKEND_PORT} \
+    --workers 1 \
+    --log-level info'
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ssc-backend
+
+# Environment
+Environment=PYTHONPATH=/home/nishant/ssc_chat_agent/backend
+EnvironmentFile=/home/nishant/ssc_chat_agent/backend/.env
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment files
+
+# Databases and local runtime data
+*.db
+*.sqlite3
+backend/chroma_db/
+backend/chroma_db_backup_*/
+backend/uploads/
+
+# Alembic / local artifacts
+alembic/__pycache__/
+backend/__pycache__/
+backend/routes/__pycache__/
+backend/services/__pycache__/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Editors / OS
+.idea/
+.DS_Store
+temp_auto_push.bat
+temp_interactive_push.bat
+config.bat
+node_modules

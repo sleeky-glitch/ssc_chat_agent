@@ -1,0 +1,22 @@
+[Unit]
+Description=SSC Chat Agent — Frontend Static Server (Caddy)
+Documentation=https://github.com/ssc-chat-agent
+After=network-online.target ssc-backend.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/nishant/ssc_chat_agent
+ExecStartPre=/home/nishant/miniconda3/bin/python3 /home/nishant/ssc_chat_agent/scripts/find_ports.py
+ExecStartPre=/home/nishant/ssc_chat_agent/scripts/rebuild_frontend.sh
+ExecStart=/usr/bin/caddy run \
+    --config /home/nishant/ssc_chat_agent/caddy/Caddyfile \
+    --adapter caddyfile
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ssc-frontend
+
+[Install]
+WantedBy=default.target
